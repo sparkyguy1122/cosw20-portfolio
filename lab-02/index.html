@@ -1,21 +1,479 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lab 02</title>
-  <style>
-    body { font-family: sans-serif; background: #0f1117; color: #e8e9ed; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
-    .wrap { padding: 40px; }
-    h1 { font-size: 2rem; margin-bottom: 12px; }
-    p { color: #9ca0ab; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <h1>Lab 02</h1>
-    <p>Lab activity coming soon.</p>
-    <p><a href="../" style="color:#4f8ff7;">Back to Portfolio</a></p>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Texas Hold'em Poker</title>
+    <style>
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap");
+
+:root {
+  --bg-dark: #1a0a2e;
+  --bg-card: #fffef5;
+  --accent-gold: #d4af37;
+  --text-dark: #1a1a1a;
+  --text-light: #e0e0e0;
+  --text-muted: #b0b0b0;
+  --felt-green: #2d5a27;
+  --border-dim: #3a2a5e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Lato", sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ---- Header ---- */
+header {
+  background: linear-gradient(135deg, #1a0a2e, #2d1b4e);
+  border-bottom: 3px solid var(--accent-gold);
+  text-align: center;
+  padding: 32px 20px;
+}
+
+header h1 {
+  font-family: "Cinzel", serif;
+  color: var(--accent-gold);
+  font-size: 2.2rem;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+/* ---- Main / Playing-Cards Container ---- */
+#playing-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* ---- Learn Section ---- */
+.learn-section {
+  width: 100%;
+  background: rgba(45, 90, 39, 0.25);
+  border: 1px solid var(--accent-gold);
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 10px;
+}
+
+.intro {
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.hero-image {
+  text-align: center;
+  margin: 16px 0 20px;
+}
+
+.poker-image {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-dim);
+}
+
+.learn-section h2 {
+  font-family: "Cinzel", serif;
+  color: var(--accent-gold);
+  font-size: 1.3rem;
+  margin: 22px 0 8px;
+  border-bottom: 1px solid var(--border-dim);
+  padding-bottom: 4px;
+}
+
+.learn-section h2:first-of-type {
+  margin-top: 0;
+}
+
+.learn-section p {
+  margin-bottom: 10px;
+}
+
+.learn-section ol,
+.learn-section ul {
+  margin: 0 0 12px 26px;
+}
+
+.learn-section li {
+  margin-bottom: 5px;
+}
+
+/* ---- Card Styles ---- */
+.card {
+  display: flex;
+  justify-content: space-between;
+  width: 150px;
+  height: 220px;
+  background: var(--bg-card);
+  border-radius: 10px;
+  border: 2px solid var(--accent-gold);
+  padding: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  color: var(--text-dark);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+}
+
+.left {
+  align-self: flex-start;
+  text-align: center;
+}
+
+.middle {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.right {
+  align-self: flex-end;
+  text-align: center;
+  transform: rotate(180deg);
+}
+
+.rank {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.suit {
+  display: block;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.suit-large {
+  font-size: 3rem;
+}
+
+/* ---- Footer ---- */
+footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 3px solid var(--accent-gold);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 20px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    width: 120px;
+    height: 180px;
+  }
+
+  .suit-large {
+    font-size: 2rem;
+  }
+
+  .learn-section {
+    padding: 18px;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header>
+      <h1>Texas Hold'em Poker</h1>
+    </header>
+
+    <main id="playing-cards">
+      <section class="learn-section">
+        <p class="intro">
+          Welcome to the world of Texas Hold'em Poker &mdash; the most popular
+          card game on the planet. This page will teach you the basics of how to
+          play, explain how the cards work, and display the ultimate winning
+          hand: a Royal Flush in spades.
+        </p>
+
+        <div
+          class="hero-image"
+          role="img"
+          aria-label="Poker chips and card suit symbols"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 400 200"
+            class="poker-image"
+          >
+            <rect width="400" height="200" fill="#1a0a2e" />
+            <ellipse
+              cx="120"
+              cy="130"
+              rx="60"
+              ry="20"
+              fill="#b22222"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="120"
+              cy="120"
+              rx="60"
+              ry="20"
+              fill="#cc3333"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="120"
+              cy="110"
+              rx="60"
+              ry="20"
+              fill="#b22222"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="120"
+              cy="100"
+              rx="60"
+              ry="20"
+              fill="#cc3333"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="120"
+              cy="90"
+              rx="60"
+              ry="20"
+              fill="#b22222"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="280"
+              cy="130"
+              rx="60"
+              ry="20"
+              fill="#006400"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="280"
+              cy="120"
+              rx="60"
+              ry="20"
+              fill="#008000"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="280"
+              cy="110"
+              rx="60"
+              ry="20"
+              fill="#006400"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="280"
+              cy="100"
+              rx="60"
+              ry="20"
+              fill="#008000"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+            <text
+              x="200"
+              y="45"
+              text-anchor="middle"
+              fill="#d4af37"
+              font-family="serif"
+              font-size="28"
+              font-weight="bold"
+            >
+              &#9824; &#9829; &#9827; &#9830;
+            </text>
+            <text
+              x="200"
+              y="175"
+              text-anchor="middle"
+              fill="#b0b0b0"
+              font-family="sans-serif"
+              font-size="14"
+            >
+              Poker Chips &amp; Card Suits
+            </text>
+          </svg>
+        </div>
+
+        <h2>What Is Texas Hold'em?</h2>
+        <p>
+          Texas Hold'em is a community-card poker game where players compete to
+          make the best five-card hand. It rose to global fame through televised
+          tournaments like the World Series of Poker and is now played in
+          casinos, home games, and online platforms worldwide.
+        </p>
+
+        <h2>How to Play</h2>
+        <ol>
+          <li>Each player is dealt two private cards called hole cards.</li>
+          <li>
+            Five community cards are dealt face-up on the board in three stages:
+            the flop (3 cards), the turn (1 card), and the river (1 card).
+          </li>
+          <li>
+            Players make the best five-card hand using any combination of their
+            hole cards and the community cards.
+          </li>
+          <li>
+            Betting rounds happen before the flop and after each new community
+            card is revealed.
+          </li>
+          <li>
+            The player with the best hand &mdash; or the last player remaining
+            after all others fold &mdash; wins the pot.
+          </li>
+        </ol>
+
+        <h2>How the Cards Work</h2>
+        <p>
+          A standard 52-card deck is used. Hand rankings from highest to lowest:
+        </p>
+        <ul>
+          <li>
+            <strong>Royal Flush</strong> &mdash; A, K, Q, J, 10 of the same suit
+          </li>
+          <li>
+            <strong>Straight Flush</strong> &mdash; Five consecutive cards of
+            the same suit
+          </li>
+          <li>
+            <strong>Four of a Kind</strong> &mdash; Four cards of the same rank
+          </li>
+          <li>
+            <strong>Full House</strong> &mdash; Three of a kind plus a pair
+          </li>
+          <li><strong>Flush</strong> &mdash; Five cards of the same suit</li>
+          <li>
+            <strong>Straight</strong> &mdash; Five consecutive cards of mixed
+            suits
+          </li>
+          <li>
+            <strong>Three of a Kind</strong> &mdash; Three cards of the same
+            rank
+          </li>
+          <li><strong>Two Pair</strong> &mdash; Two different pairs</li>
+          <li><strong>One Pair</strong> &mdash; Two cards of the same rank</li>
+          <li>
+            <strong>High Card</strong> &mdash; Highest card plays when nothing
+            matches
+          </li>
+        </ul>
+        <p>
+          Below is a Royal Flush in spades &mdash; the best possible hand in
+          poker.
+        </p>
+      </section>
+
+      <div class="card">
+        <div class="left">
+          <span class="rank">10</span>
+          <span class="suit">&spades;</span>
+        </div>
+        <div class="middle">
+          <span class="suit-large">&spades;</span>
+        </div>
+        <div class="right">
+          <span class="rank">10</span>
+          <span class="suit">&spades;</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="left">
+          <span class="rank">J</span>
+          <span class="suit">&spades;</span>
+        </div>
+        <div class="middle">
+          <span class="suit-large">&spades;</span>
+        </div>
+        <div class="right">
+          <span class="rank">J</span>
+          <span class="suit">&spades;</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="left">
+          <span class="rank">Q</span>
+          <span class="suit">&spades;</span>
+        </div>
+        <div class="middle">
+          <span class="suit-large">&spades;</span>
+        </div>
+        <div class="right">
+          <span class="rank">Q</span>
+          <span class="suit">&spades;</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="left">
+          <span class="rank">K</span>
+          <span class="suit">&spades;</span>
+        </div>
+        <div class="middle">
+          <span class="suit-large">&spades;</span>
+        </div>
+        <div class="right">
+          <span class="rank">K</span>
+          <span class="suit">&spades;</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="left">
+          <span class="rank">A</span>
+          <span class="suit">&spades;</span>
+        </div>
+        <div class="middle">
+          <span class="suit-large">&spades;</span>
+        </div>
+        <div class="right">
+          <span class="rank">A</span>
+          <span class="suit">&spades;</span>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Liam Bohner &middot; COSW 20 &middot; Fall 2026</p>
+    </footer>
+  </body>
 </html>
