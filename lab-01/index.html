@@ -1,21 +1,300 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lab 01</title>
-  <style>
-    body { font-family: sans-serif; background: #0f1117; color: #e8e9ed; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
-    .wrap { padding: 40px; }
-    h1 { font-size: 2rem; margin-bottom: 12px; }
-    p { color: #9ca0ab; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <h1>Lab 01</h1>
-    <p>Lab activity coming soon.</p>
-    <p><a href="../" style="color:#4f8ff7;">Back to Portfolio</a></p>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pong Player Survey</title>
+    <style>
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600&display=swap");
+
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-form: #1a1a1a;
+  --accent-green: #33ff33;
+  --accent-dim: #1a8c1a;
+  --text-light: #e0e0e0;
+  --text-muted: #999;
+  --input-bg: #111;
+  --input-border: #333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--bg-dark);
+  border-bottom: 3px solid var(--accent-green);
+  text-align: center;
+  padding: 28px 20px;
+}
+
+header h1 {
+  font-family: "Press Start 2P", monospace;
+  color: var(--accent-green);
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(51, 255, 51, 0.5);
+}
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+#description {
+  text-align: center;
+  margin-bottom: 24px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.hero-image {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto 30px;
+  border: 2px solid var(--accent-green);
+  border-radius: 6px;
+}
+
+#survey-form {
+  background: var(--bg-form);
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+}
+
+.form-group {
+  margin-bottom: 20px;
+  border: none;
+  padding: 0;
+}
+fieldset.form-group {
+  padding: 16px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--text-light);
+}
+fieldset label {
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+legend {
+  font-weight: 600;
+  color: var(--accent-green);
+  font-size: 0.95rem;
+  padding: 0 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  color: var(--text-light);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.95rem;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-green);
+  box-shadow: 0 0 6px rgba(51, 255, 51, 0.3);
+}
+
+textarea {
+  height: 100px;
+  resize: vertical;
+}
+select {
+  cursor: pointer;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--accent-green);
+  margin-right: 6px;
+}
+
+#submit {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--accent-green);
+  color: var(--bg-dark);
+  border: none;
+  border-radius: 6px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  margin-top: 10px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+#submit:hover {
+  background: #44ff44;
+  box-shadow: 0 0 14px rgba(51, 255, 51, 0.5);
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 3px solid var(--accent-green);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.1rem;
+  }
+  #survey-form {
+    padding: 18px;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header>
+      <h1 id="title">Pong Player Survey</h1>
+    </header>
+
+    <main>
+      <p id="description">
+        Welcome to the original Pong fan survey! Whether you first played on an
+        Atari cabinet in the arcade or discovered the classic on a modern
+        device, we want to hear about your Pong experience. Share your
+        preferences and help us understand what makes this timeless game so
+        special.
+      </p>
+
+      <img
+        src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20800%20500'%3E%3Crect%20width%3D'800'%20height%3D'500'%2F%3E%3Crect%20x%3D'30'%20y%3D'170'%20width%3D'12'%20height%3D'80'%20fill%3D'white'%2F%3E%3Crect%20x%3D'758'%20y%3D'300'%20width%3D'12'%20height%3D'80'%20fill%3D'white'%2F%3E%3Crect%20x%3D'474'%20y%3D'244'%20width%3D'12'%20height%3D'12'%20fill%3D'white'%2F%3E%3Cline%20x1%3D'400'%20y1%3D'0'%20x2%3D'400'%20y2%3D'500'%20stroke%3D'white'%20stroke-width%3D'4'%20stroke-dasharray%3D'20%2015'%2F%3E%3Ctext%20x%3D'200'%20y%3D'60'%20fill%3D'white'%20font-size%3D'48'%20text-anchor%3D'middle'%3E3%3C%2Ftext%3E%3Ctext%20x%3D'600'%20y%3D'60'%20fill%3D'white'%20font-size%3D'48'%20text-anchor%3D'middle'%3E5%3C%2Ftext%3E%3C%2Fsvg%3E"
+        alt="Screenshot of the original 1972 Pong arcade game showing two paddles and a ball"
+        class="hero-image"
+      />
+
+      <form id="survey-form">
+        <div class="form-group">
+          <label id="name-label" for="name">Player Name:</label>
+          <input id="name" type="text" required placeholder="Enter your name" />
+        </div>
+
+        <div class="form-group">
+          <label id="email-label" for="email">Email Address:</label>
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label id="number-label" for="number"
+            >Your All-Time High Score:</label
+          >
+          <input
+            id="number"
+            type="number"
+            min="0"
+            max="999"
+            placeholder="Best score (0-999)"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="dropdown">Favorite Pong Version:</label>
+          <select id="dropdown">
+            <option value="original">Original 1972 Arcade</option>
+            <option value="atari-home">Atari Home Console (1975)</option>
+            <option value="modern">Modern Remake or Clone</option>
+          </select>
+        </div>
+
+        <fieldset class="form-group">
+          <legend>How often do you play Pong?</legend>
+          <label
+            ><input type="radio" name="frequency" value="daily" /> Daily</label
+          >
+          <label
+            ><input type="radio" name="frequency" value="weekly" />
+            Weekly</label
+          >
+          <label
+            ><input type="radio" name="frequency" value="monthly" />
+            Monthly</label
+          >
+          <label
+            ><input type="radio" name="frequency" value="rarely" /> Rarely or
+            never</label
+          >
+        </fieldset>
+
+        <fieldset class="form-group">
+          <legend>
+            What do you enjoy most about Pong? (check all that apply)
+          </legend>
+          <label
+            ><input type="checkbox" name="enjoy" value="simplicity" /> Simple
+            gameplay</label
+          >
+          <label
+            ><input type="checkbox" name="enjoy" value="competition" />
+            competition</label
+          >
+          <label
+            ><input type="checkbox" name="enjoy" value="nostalgia" /> Retro
+            gaming / video game history</label
+          >
+          <label
+            ><input type="checkbox" name="enjoy" value="sound" /> Iconic sound
+            effects</label
+          >
+        </fieldset>
+
+        <div class="form-group">
+          <label for="comments">Additional Comments:</label>
+          <textarea
+            id="comments"
+            placeholder="Share your favorite Pong memory or anything else"
+          ></textarea>
+        </div>
+
+        <button id="submit" type="submit">Submit Survey</button>
+      </form>
+    </main>
+
+    <footer>
+      <p>Liam Bohner &middot; COSW 20 &middot; Fall 2026</p>
+    </footer>
+    <script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+  </body>
 </html>
