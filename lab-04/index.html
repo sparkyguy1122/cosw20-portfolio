@@ -1,21 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lab 04</title>
-  <style>
-    body { font-family: sans-serif; background: #0f1117; color: #e8e9ed; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
-    .wrap { padding: 40px; }
-    h1 { font-size: 2rem; margin-bottom: 12px; }
-    p { color: #9ca0ab; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <h1>Lab 04</h1>
-    <p>Lab activity coming soon.</p>
-    <p><a href="../" style="color:#4f8ff7;">Back to Portfolio</a></p>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TypeScript Documentation</title>
+    <style>
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code&family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap");
+
+:root {
+  --primary-color: #1a1a2e;
+  --accent-color: #e94560;
+  --background-color: #f5f5f5;
+  --text-color: #333;
+  --sidebar-text: #ccc;
+  --code-bg: #eef;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background: var(--background-color);
+}
+
+.page-header {
+  background: var(--primary-color);
+  color: #fff;
+  text-align: center;
+  padding: 18px 20px;
+}
+
+.page-header h1 {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.page-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: calc(100vh - 120px);
+}
+
+#navbar {
+  position: fixed;
+  top: 62px;
+  left: 0;
+  width: 260px;
+  height: calc(100vh - 62px);
+  background: var(--primary-color);
+  color: var(--sidebar-text);
+  overflow-y: auto;
+  padding: 20px 0;
+  border-right: 3px solid var(--accent-color);
+}
+
+#navbar header {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 0 20px 16px;
+  color: #fff;
+}
+
+.nav-link {
+  display: block;
+  padding: 10px 20px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+  background: rgba(233, 69, 96, 0.15);
+  color: #fff;
+}
+
+#main-doc {
+  grid-column: 2;
+  padding: 32px 40px;
+}
+
+.main-section header {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--accent-color);
+}
+
+.main-section {
+  margin-bottom: 36px;
+}
+
+.main-section p {
+  margin-bottom: 12px;
+}
+
+.main-section code {
+  font-family: "Fira Code", monospace;
+  background: var(--code-bg);
+  padding: 10px 16px;
+  display: block;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-size: 0.95rem;
+  overflow-x: auto;
+}
+
+.main-section ul {
+  margin: 10px 0 10px 28px;
+}
+
+.main-section li {
+  margin-bottom: 6px;
+}
+
+.topic-image {
+  display: block;
+  max-width: 120px;
+  margin: 16px 0;
+}
+
+.page-footer {
+  background: var(--primary-color);
+  color: #fff;
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+  }
+  #navbar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 3px solid var(--accent-color);
+  }
+  #main-doc {
+    padding: 20px;
+  }
+  .page-header h1 {
+    font-size: 1.3rem;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>TypeScript Documentation</h1>
+    </header>
+
+    <div class="page-layout">
+      <nav id="navbar">
+        <header>TS Documentation</header>
+        <a class="nav-link" href="#Introduction">Introduction</a>
+        <a class="nav-link" href="#Basic_Types">Basic Types</a>
+        <a class="nav-link" href="#Interfaces">Interfaces</a>
+        <a class="nav-link" href="#Functions">Functions</a>
+        <a class="nav-link" href="#Generics">Generics</a>
+      </nav>
+
+      <main id="main-doc">
+        <section class="main-section" id="Introduction">
+          <header>Introduction</header>
+          <p>
+            TypeScript is a strongly typed programming language that builds on
+            JavaScript by adding static type definitions. It was created by
+            Microsoft in 2012.
+          </p>
+          <p>
+            TypeScript code compiles down to plain JavaScript, which means it
+            can run anywhere JavaScript runs
+          </p>
+          <p>
+            One of the benefits of TypeScript is that it catches errors at
+            compile time rather than at runtime, helping devs find and fix bugs
+            earlier.
+          </p>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="120" height="120" class="topic-image" role="img" aria-label="TypeScript logo">
+  <rect width="128" height="128" rx="8" fill="#3178c6"/>
+  <path d="M82.8 91.8c2.4 3.6 6.1 6.4 10.6 7.8 4.5 1.4 9.3 1.1 13.5-.8v-12.5c-1.4 1.4-3.1 2.4-5 3-3.5 1.1-7.4.3-10-2.1-1.3-1.2-2.2-2.7-2.7-4.4-.5-1.7-.6-3.5-.3-5.3.3-1.7 1-3.3 2.1-4.6 1.1-1.3 2.5-2.3 4.1-2.9 1.6-.6 3.3-.8 5-.5 1.7.3 3.2 1 4.5 2.1 1.3 1.1 2.3 2.5 2.9 4.1l11.5-5.3c-1.6-4.2-4.4-7.8-8.1-10.5-3.7-2.6-8.1-4.1-12.6-4.3-4.5-.2-8.9.9-12.9 3.1-3.9 2.2-7.1 5.4-9.2 9.3-2.1 3.9-3 8.3-2.6 12.6.4 4.4 2 8.5 4.7 12M28.5 60.5h13.8v42.3h13.5V60.5H69.5V49.3H28.5z" fill="#fff"/>
+</svg>
+          <code>console.log("Hello, TypeScript!");</code>
+        </section>
+
+        <section class="main-section" id="Basic_Types">
+          <header>Basic Types</header>
+          <p>
+            TypeScript gives basic types that you can use to define the kind of
+            data a variable can hold. These types help the compiler understand
+            your code.
+          </p>
+          <p>
+            You add a type annotation after a variable name using a colon and
+            then a type. If you assign a value that does not match the declared
+            type, TypeScript will give an error.
+          </p>
+          <code>let age: number = 25; const name: string = "Liam";</code>
+          <ul>
+            <li>
+              number is used for all numeric values including integers and
+              decimals
+            </li>
+            <li>string is used for text data enclosed in quotes</li>
+            <li>boolean represents true or false values</li>
+            <li>any allows a variable to hold any type of value</li>
+            <li>void is used for functions that do not return a value</li>
+          </ul>
+        </section>
+
+        <section class="main-section" id="Interfaces">
+          <header>Interfaces</header>
+          <p>
+            Interfaces are one of the most powerful features in TypeScript. They
+            define the shape of an object by specifying which properties and
+            methods it must have.
+          </p>
+          <p>
+            When you create an interface, you are setting up a contract that any
+            object claiming to implement that interface must fulfill. This makes
+            code more predictable and easier to maintain.
+          </p>
+          <p>
+            Interfaces can also be extended, which means one interface can
+            inherit properties from another interface.
+          </p>
+          <code
+            >interface User { name: string; age: number; email?: string; }</code
+          >
+          <code>const liam: User = { name: "Liam", age: 22 };</code>
+        </section>
+
+        <section class="main-section" id="Functions">
+          <header>Functions</header>
+          <p>
+            TypeScript lets you add type annotations to function parameters and
+            return values. Thismakes sure that functions receive the correct
+            types of arguments and return the expected type.
+          </p>
+          <p>
+            If a function does not return anything, you can mark its return type
+            as void. TypeScript will warn you if you try to use the return value
+            of a void function.
+          </p>
+          <code
+            >function add(a: number, b: number): number { return a + b; }</code
+          >
+          <ul>
+            <li>Parameter types are written after each parameter name</li>
+            <li>The return type comes after the closing parenthesis</li>
+            <li>Optional parameters are marked with a></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </body>
 </html>
