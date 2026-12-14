@@ -1,21 +1,660 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web Project 5</title>
-  <style>
-    body { font-family: sans-serif; background: #0f1117; color: #e8e9ed; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
-    .wrap { padding: 40px; }
-    h1 { font-size: 2rem; margin-bottom: 12px; }
-    p { color: #9ca0ab; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <h1>Web Project 5</h1>
-    <p>Coming soon.</p>
-    <p><a href="../" style="color:#4f8ff7;">Back to Portfolio</a></p>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nintendo — Play Anytime, Anywhere</title>
+    <style>
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap");
+
+/* ── CSS Variables ── */
+:root {
+  --nintendo-red: #e60012;
+  --nintendo-red-dark: #b8000e;
+  --bg-dark: #121218;
+  --bg-card: #1c1c28;
+  --bg-header: #0a0a10;
+  --text-primary: #f0f0f5;
+  --text-secondary: #a0a0b8;
+  --accent-blue: #00a0e9;
+  --accent-teal: #00b4a0;
+  --radius: 12px;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Nunito", sans-serif;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Header (Fixed Nav) ── */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: var(--bg-header);
+  border-bottom: 3px solid var(--nintendo-red);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+}
+
+#header-img {
+  height: 40px;
+  width: auto;
+}
+
+#nav-bar {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--nintendo-red);
+  border-bottom-color: var(--nintendo-red);
+}
+
+/* ── Hero Section ── */
+#hero {
+  margin-top: 72px;
+  padding: 80px 32px;
+  text-align: center;
+  background: linear-gradient(180deg, #1a0a0e 0%, var(--bg-dark) 100%);
+}
+
+#hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+#hero p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Main Layout ── */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+section {
+  padding: 64px 32px;
+}
+
+section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--text-primary);
+}
+
+/* ── Products Section ── */
+#products {
+  background-color: var(--bg-dark);
+}
+
+.products-grid {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  max-width: 1080px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  background-color: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 320px;
+  flex: 1 1 280px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(230, 0, 18, 0.15);
+}
+
+.product-img {
+  border-radius: 8px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.product-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.product-card p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.product-card strong {
+  color: var(--nintendo-red);
+  font-weight: 700;
+}
+
+/* ── Video Section ── */
+#video-section {
+  background: linear-gradient(180deg, var(--bg-dark) 0%, #0e0e18 100%);
+  text-align: center;
+}
+
+.video-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+#video {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ── Features Section ── */
+#features {
+  background-color: var(--bg-dark);
+}
+
+.features-grid {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  background-color: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  flex: 1 1 220px;
+  max-width: 250px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.feature-card:hover {
+  border-color: var(--nintendo-red);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  display: block;
+  margin: 0 auto 14px;
+  color: var(--nintendo-red);
+}
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── Signup Section ── */
+#signup {
+  background: linear-gradient(180deg, var(--bg-dark) 0%, #1a0a0e 100%);
+  text-align: center;
+  padding: 72px 32px;
+}
+
+#signup h2 {
+  margin-bottom: 12px;
+}
+
+#signup > p {
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  font-size: 1.05rem;
+}
+
+#form {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+#email {
+  flex: 1 1 260px;
+  padding: 14px 18px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-family: "Open Sans", sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#email::placeholder {
+  color: var(--text-secondary);
+}
+
+#email:focus {
+  border-color: var(--nintendo-red);
+}
+
+#submit {
+  padding: 14px 32px;
+  background-color: var(--nintendo-red);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: "Nunito", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#submit:hover {
+  background-color: var(--nintendo-red-dark);
+}
+
+/* ── Footer ── */
+footer {
+  background-color: var(--bg-header);
+  border-top: 3px solid var(--nintendo-red);
+  text-align: center;
+  padding: 24px 32px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+footer p + p {
+  margin-top: 6px;
+}
+
+.ai-note {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+/* ── Media Query — Responsive ── */
+@media (max-width: 700px) {
+  #header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
+  #nav-bar {
+    gap: 16px;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+  }
+
+  #hero {
+    margin-top: 95px;
+    padding: 48px 16px;
+  }
+
+  #hero h1 {
+    font-size: 2rem;
+  }
+
+  section {
+    padding: 40px 16px;
+  }
+
+  .products-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product-card {
+    max-width: 100%;
+  }
+
+  .features-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .feature-card {
+    max-width: 100%;
+  }
+
+  #form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #submit {
+    width: 100%;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header id="header">
+      <img
+        id="header-img"
+        src="https://placehold.co/150x50/e60012/ffffff?text=NINTENDO"
+        alt="Nintendo logo"
+      />
+      <nav id="nav-bar">
+        <a class="nav-link" href="#products">Products</a>
+        <a class="nav-link" href="#features">Why Nintendo</a>
+        <a class="nav-link" href="#signup">Join Us</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero">
+        <h1>Play Anytime, Anywhere</h1>
+        <p>
+          From the living room to the bus stop, Nintendo Switch lets you take
+          your favorite games wherever life takes you.
+        </p>
+      </section>
+
+      <section id="products">
+        <h2>Our Products</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlNjAwMTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5MjAwMDkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iMTYwIiB5PSI3NSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OaW50ZW5kbyBTd2l0Y2ggMjwvdGV4dD48dGV4dCB4PSIxNjAiIHk9IjEwOCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjgpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OZXh0LUdlbiBIeWJyaWQgQ29uc29sZTwvdGV4dD48dGV4dCB4PSIxNjAiIHk9IjE1NSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC45NSkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPiQ0NDkuOTk8L3RleHQ+PC9zdmc+Cg=="
+              alt="Nintendo Switch 2 console"
+              class="product-img"
+            />
+            <h3>Nintendo Switch 2</h3>
+            <p>
+              The next generation of hybrid gaming is here. Featuring a larger
+              display, magnetic Joy-Con controllers, and powerful hardware that
+              plays both new titles and your existing Switch library. Backwards
+              compatible with most Nintendo Switch games. Starting at
+              <strong>$449.99</strong>.
+            </p>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxYTNhNWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwZDFmMzMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iMTYwIiB5PSI3NSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OaW50ZW5kbyBTd2l0Y2g8L3RleHQ+PHRleHQgeD0iMTYwIiB5PSIxMDgiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC44KSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+T0xFRCBNb2RlbCDigJQgNy1pbmNoIERpc3BsYXk8L3RleHQ+PHRleHQgeD0iMTYwIiB5PSIxNTUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTUpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4kMzQ5Ljk5PC90ZXh0Pjwvc3ZnPgo="
+              alt="Nintendo Switch OLED Model console"
+              class="product-img"
+            />
+            <h3>Nintendo Switch &mdash; OLED Model</h3>
+            <p>
+              Experience vibrant colors on a stunning 7-inch OLED screen. Play
+              on the TV or take your games on the go with a wide adjustable
+              stand, 64 GB of internal storage, and enhanced audio for an
+              immersive experience. Starting at <strong>$349.99</strong>.
+            </p>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMGI0YTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDdhNmUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iMTYwIiB5PSI3NSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OaW50ZW5kbyBTd2l0Y2ggTGl0ZTwvdGV4dD48dGV4dCB4PSIxNjAiIHk9IjEwOCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjgpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EZWRpY2F0ZWQgSGFuZGhlbGQgR2FtaW5nPC90ZXh0Pjx0ZXh0IHg9IjE2MCIgeT0iMTU1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjk1KSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+JDE5OS45OTwvdGV4dD48L3N2Zz4K"
+              alt="Nintendo Switch Lite console"
+              class="product-img"
+            />
+            <h3>Nintendo Switch Lite</h3>
+            <p>
+              A compact, lightweight system built for handheld play. Perfect for
+              gaming on the move with a sleek design and long battery life.
+              Available in a range of bold colors including coral, turquoise,
+              yellow, and gray. Starting at <strong>$199.99</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="video-section">
+        <h2>See It in Action</h2>
+        <div class="video-wrap">
+          <iframe
+            id="video"
+            src="https://www.youtube.com/embed/itpcsQQvgAQ"
+            title="Nintendo Switch 2 first-look trailer"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Why Choose Nintendo</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <svg
+              class="feature-icon"
+              viewBox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect
+                x="4"
+                y="14"
+                width="40"
+                height="20"
+                rx="10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <circle cx="16" cy="24" r="4" fill="currentColor" />
+              <rect
+                x="30"
+                y="20"
+                width="3"
+                height="8"
+                rx="1.5"
+                fill="currentColor"
+              />
+              <rect
+                x="27"
+                y="22.5"
+                width="9"
+                height="3"
+                rx="1.5"
+                fill="currentColor"
+              />
+            </svg>
+            <h3>Play Anywhere</h3>
+            <p>
+              Switch between TV mode and handheld mode in seconds. Your game
+              goes wherever you go, from the couch to the commute.
+            </p>
+          </div>
+          <div class="feature-card">
+            <svg
+              class="feature-icon"
+              viewBox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect
+                x="8"
+                y="6"
+                width="14"
+                height="36"
+                rx="2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <rect
+                x="18"
+                y="10"
+                width="14"
+                height="36"
+                rx="2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <rect
+                x="28"
+                y="4"
+                width="14"
+                height="36"
+                rx="2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+            </svg>
+            <h3>Massive Game Library</h3>
+            <p>
+              From Mario and Zelda to indie hits and third-party titles, there
+              are thousands of games to explore across every genre.
+            </p>
+          </div>
+          <div class="feature-card">
+            <svg
+              class="feature-icon"
+              viewBox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle
+                cx="17"
+                cy="20"
+                r="8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <circle
+                cx="31"
+                cy="20"
+                r="8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <path
+                d="M9 28c0 8 7 14 15 14s15-6 15-14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+            </svg>
+            <h3>Local Multiplayer</h3>
+            <p>
+              Grab a Joy-Con and pass one to a friend. No extra controllers
+              needed to start a two-player session right away.
+            </p>
+          </div>
+          <div class="feature-card">
+            <svg
+              class="feature-icon"
+              viewBox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M24 42s-16-9-16-22a10 10 0 0 1 16-8 10 10 0 0 1 16 8c0 13-16 22-16 22z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h3>Family Friendly</h3>
+            <p>
+              Built-in parental controls and games rated for all ages make
+              Nintendo the platform the whole family can enjoy together.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="signup">
+        <h2>Stay in the Loop</h2>
+        <p>
+          Sign up for Nintendo news, game announcements, and exclusive offers
+          delivered straight to your inbox.
+        </p>
+        <form id="form" action="https://www.freecodecamp.org/email-submit">
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+          />
+          <input id="submit" type="submit" value="Sign Up" />
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Liam Bohner &middot; COSW 20 &middot; Fall 2026</p>
+      </p>
+    </footer>
+  </body>
 </html>
